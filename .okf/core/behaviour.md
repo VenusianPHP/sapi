@@ -5,7 +5,7 @@ description: What the Venusian SAPI reports and copies from the CLI, and where i
 resource: venusian.c
 tags: [sapi, cli, phar, php-binary]
 status: draft
-generated: { by: "claude-fable-5-1", at: "2026-10-09T00:00:00Z" }
+generated: { by: "claude-opus-5-5", at: "2026-11-28T00:00:00Z" }
 sources:
   - id: c
     resource: venusian.c
@@ -25,9 +25,9 @@ sources:
 | `$argv` = `[phar, args…]` | what venusian/build's stub reads | smoke `argv` |
 | No host `php.ini`; CLI hard-coded ini; `display_errors=stderr`, `memory_limit=1024M` overridable | a packaged app must not pick up the host's extensions or limits; same values phpmicro shipped with | smoke `html_errors` |
 | No chdir, exit code passes through, `STDIN/STDOUT/STDERR` defined | CLI parity | smoke `cwd`, exit 7, `stderr_const` |
-| `#!` first line skipped in every compiled file (`CG(skip_shebang)`) | CLI parity: the stub requires the app's `rocket`, whose shebang otherwise prints, and in a pool worker lands on the protocol pipe | smoke worker run, first line `{` |
+| `#!` first line skipped in every compiled file (`CG(skip_shebang)`) | CLI parity: the stub requires the app's `rocket` or entry script, whose shebang otherwise prints, and in a pool worker lands on the protocol pipe | smoke worker run, first line `{` |
 
-Copied from `sapi/cli/php_cli.c` of php-src 8.4.26: ini defaults macro, hard-coded ini, stream constants, write/flush/log handlers.[^c]
+Copied from `sapi/cli/php_cli.c` of php-src 8.4.26: ini defaults macro, hard-coded ini, stream constants, write/flush/log handlers.[^c] Re-checked against 8.4.28 on 2026-11-28: `php_cli.c` gained only `sapi_cli_activate`, which does something on Windows ZTS alone, and two help lines; `main/SAPI.h` and `main/php_main.h` are unchanged, so nothing copied here moved.
 
 [^c]: venusian.c
 [^smoke]: smoke test

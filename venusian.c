@@ -40,7 +40,7 @@
 #include <mach-o/dyld.h>
 #endif
 
-#define VENUSIAN_SAPI_VERSION "0.10.2"
+#define VENUSIAN_SAPI_VERSION "0.11.1"
 
 /* The CLI's own hard-coded settings, so the process behaves like php on a terminal. */
 static const char HARDCODED_INI[] =
